@@ -1,57 +1,209 @@
-const $=s=>document.querySelector(s);
-let lang="en",allWorks=[],shown=9,activeFilter="all",artist={},buma={},exhibitions=[];
-const copy={
-en:{navWorks:"Works",navBuma:"The World of Buma",navAbout:"About",navExhibitions:"Exhibitions",navContact:"Contact",heroEyebrow:"FINE ART · YOGYAKARTA, INDONESIA",heroIntro:"A painterly world shaped by biomorphic forms, curious encounters, and the quiet instinct to explore.",exploreWorks:"Explore selected works",worldKicker:"THE WORLD OF BUMA",worldTitle:"A small being<br>in a <em>vast world.</em>",readStatement:"Read the artist statement ↗",worksKicker:"SELECTED & RECENT WORKS",worksTitle:"Paintings <em>& explorations</em>",worksNote:"Select a work to discover its details.",filterAll:"All works",filterAvailable:"Available",filterSold:"Sold",showMore:"Load more works ↓",aboutKicker:"ABOUT THE ARTIST",aboutTitle:"Looking closer<br>at <em>life forms.</em>",educationLabel:"EDUCATION",basedLabel:"BASED IN",exhibitionsKicker:"EXHIBITION HISTORY",exhibitionsTitle:"In good<br><em>company.</em>",exhibitionsNote:"Selected exhibitions, collaborations, and presentations.",contactKicker:"GET IN TOUCH",contactEyebrow:"FOR COLLECTORS, CURATORS & THE CURIOUS",contactTitle:"For conversations<br>about <em>art & ideas.</em>",detailMedium:"MEDIUM",detailSize:"DIMENSIONS",detailStatus:"STATUS",detailPrice:"PRICE",available:"AVAILABLE",sold:"SOLD"},
-id:{navWorks:"Karya",navBuma:"Dunia Buma",navAbout:"Tentang",navExhibitions:"Pameran",navContact:"Kontak",heroEyebrow:"SENI RUPA · YOGYAKARTA, INDONESIA",heroIntro:"Dunia lukisan yang dibentuk oleh wujud biomorfik, perjumpaan yang penuh rasa ingin tahu, dan dorongan untuk menjelajah.",exploreWorks:"Jelajahi karya pilihan",worldKicker:"DUNIA BUMA",worldTitle:"Sosok kecil<br>di <em>dunia luas.</em>",readStatement:"Baca pernyataan seniman ↗",worksKicker:"KARYA PILIHAN & TERBARU",worksTitle:"Lukisan <em>& eksplorasi</em>",worksNote:"Pilih karya untuk melihat detailnya.",filterAll:"Semua karya",filterAvailable:"Tersedia",filterSold:"Terjual",showMore:"Tampilkan karya lainnya ↓",aboutKicker:"TENTANG SENIMAN",aboutTitle:"Mengamati lebih dekat<br><em>bentuk kehidupan.</em>",educationLabel:"PENDIDIKAN",basedLabel:"BERDOMISILI",exhibitionsKicker:"RIWAYAT PAMERAN",exhibitionsTitle:"Bertemu dalam<br><em>ruang seni.</em>",exhibitionsNote:"Pilihan pameran, kolaborasi, dan presentasi karya.",contactKicker:"HUBUNGI",contactEyebrow:"UNTUK KOLEKTOR, KURATOR & SIAPA PUN YANG TERTARIK",contactTitle:"Mari berbincang<br>tentang <em>seni & gagasan.</em>",detailMedium:"MEDIA",detailSize:"DIMENSI",detailStatus:"STATUS",detailPrice:"HARGA",available:"TERSEDIA",sold:"TERJUAL"}
-};
-const tr=k=>copy[lang][k]||k;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderWorks(){
- const list=allWorks.filter(w=>activeFilter==="all"||String(w.year)===activeFilter||w.status===activeFilter),items=list.slice(0,shown);
- $("#artGrid").innerHTML=items.map(w=>`<article class="art-card" data-index="${allWorks.indexOf(w)}" tabindex="0"><div class="art-thumb"><img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title)} by Adwin Lambert"><span class="art-status">${w.status==="sold"?tr("sold"):tr("available")}</span></div><div class="art-caption"><div><h3>${esc(w.title)}</h3><p>${esc(w.dimensions||"")}${w.medium?" · "+esc(w.medium):""}</p></div><span class="art-year">${esc(w.year)}</span></div></article>`).join("");
- $("#showMore").hidden=items.length>=list.length;$("#showMore").textContent=tr("showMore");
- document.querySelectorAll(".art-card").forEach(el=>{const open=()=>openWork(+el.dataset.index);el.addEventListener("click",open);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
-}
-function openWork(i){
- const w=allWorks[i];if(!w)return;
- $("#dialogImg").src=w.image||"";$("#dialogImg").alt=w.title||"Artwork";
- $("#dialogYear").textContent=`${lang==="id"?"TAHUN":"YEAR"} · ${w.year||""}`;
- $("#dialogTitle").textContent=w.title||"";$("#dialogDescription").textContent=lang==="id"?(w.description_id||""):(w.description_en||"");
- $("#dialogMedium").textContent=w.medium||"—";$("#dialogSize").textContent=w.dimensions||"—";
- $("#dialogStatus").textContent=w.status==="sold"?tr("sold"):tr("available");
- $("#priceRow").hidden=!w.price;$("#dialogPrice").textContent=w.price||"";$("#artDialog").showModal();
-}
-function renderExhibitions(){
- const groups={};exhibitions.forEach(e=>(groups[e.year]??=[]).push(e));
- $("#exhibitionList").innerHTML=Object.keys(groups).sort((a,b)=>b-a).map(y=>`<div class="exhibition-year"><strong>${esc(y)}</strong><div class="exhibition-items">${groups[y].map(e=>`<div class="exhibition-item"><h3>${esc(e.title)}</h3><p>${esc([e.type,e.venue,e.location].filter(Boolean).join(" · "))}</p></div>`).join("")}</div></div>`).join("");
-}
-function applyLang(){
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(copy[lang][k])el.innerHTML=tr(k)});
- $("#bumaText").textContent=lang==="id"?(buma.body_id||buma.subtitle_id||""):(buma.body_en||buma.subtitle_en||"");
- $("#artistStatement").textContent=lang==="id"?(artist.statement_id||""):(artist.statement_en||"");
- $("#education").textContent=lang==="id"?(artist.education_id||""):(artist.education_en||"");
- $("#langSwitch").textContent=lang==="en"?"EN / ID":"ID / EN";renderWorks();
-}
-async function init(){
- try{
-  const files=["data/artworks.json","data/artist.json","data/buma.json","data/exhibitions.json"];
-  const [a,p,b,e]=await Promise.all(files.map(u=>fetch(u).then(r=>{if(!r.ok)throw Error("Cannot load "+u);return r.json()})));
-  allWorks=Array.isArray(a.artworks)?a.artworks:[];artist=p||{};buma=b||{};exhibitions=Array.isArray(e.exhibitions)?e.exhibitions:[];
-  const featured=allWorks.find(w=>w.featured&&w.status!=="sold")||allWorks[0];
-  if(featured){$("#heroImage").src=featured.image;$("#heroImage").alt=featured.title+" — Adwin Lambert";$("#heroTitle").textContent=featured.title;$("#heroMeta").textContent=[featured.year,featured.dimensions].filter(Boolean).join(" · ")}
-  const portrait=allWorks.find(w=>(w.title||"").toLowerCase()==="portrait of buma")||featured;
-  if(portrait){$("#artistImage").src=portrait.image;$("#artistImage").alt=portrait.title+" by Adwin Lambert";$("#artistImageNote").textContent=portrait.title}
-  if(artist.email){$("#contactEmail").href="mailto:"+artist.email;$("#contactEmail").textContent=artist.email+" ↗"}
-  if(artist.instagram)$("#instagramLink").href=artist.instagram;
-  $("#yearNow").textContent=new Date().getFullYear();applyLang();renderExhibitions();
- }catch(err){$("#artGrid").innerHTML="<p>Portfolio content could not be loaded. Please refresh.</p>";console.error(err)}
-}
-$("#langSwitch").addEventListener("click",()=>{lang=lang==="en"?"id":"en";applyLang()});
-document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");activeFilter=btn.dataset.filter;shown=9;renderWorks()}));
-$("#showMore").addEventListener("click",()=>{shown+=9;renderWorks()});
-$("#dialogClose").addEventListener("click",()=>$("#artDialog").close());
-$("#artDialog").addEventListener("click",e=>{if(e.target===$("#artDialog"))$("#artDialog").close()});
-$("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
-document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
-init();
+(() => {
+  "use strict";
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  let lang = "en", artworks = [], exhibitions = [], artist = {}, buma = {};
+  let activeFilter = "all", availableOnly = false, visibleCount = 9, currentArtwork = null;
+  const text = (en,id) => lang === "id" ? (id || en || "") : (en || id || "");
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const labelStatus = status => status === "sold" ? (lang==="id"?"TERJUAL":"SOLD") : (lang==="id"?"TERSEDIA":"AVAILABLE");
+
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    $$("[data-en][data-id]").forEach(el => { el.innerHTML = lang === "id" ? el.dataset.id : el.dataset.en; });
+    $("#lang-switch").textContent = lang === "en" ? "EN / ID" : "ID / EN";
+    $("#artist-statement").textContent = text(artist.statement_en, artist.statement_id);
+    $("#bio-name").textContent = artist.name || "";
+    $("#education").textContent = text(artist.education_en, artist.education_id);
+    $("#buma-title").textContent = buma.title || "The World of Buma";
+    $("#buma-subtitle").textContent = text(buma.subtitle_en, buma.subtitle_id);
+    $("#buma-body").textContent = text(buma.body_en, buma.body_id);
+    renderWorks();
+    renderExhibitions();
+    if (currentArtwork) fillLightbox(currentArtwork);
+  }
+
+  function filteredWorks() {
+    return artworks.filter(w => {
+      const year = Number(w.year) || 0;
+      const matchFilter = activeFilter === "all" ||
+        (activeFilter === "older" && year < 2024) ||
+        String(w.year) === activeFilter;
+      return matchFilter && (!availableOnly || w.status === "available");
+    });
+  }
+
+  function renderWorks() {
+    const list = filteredWorks();
+    const shown = list.slice(0, visibleCount);
+    $("#works-count").textContent = `${list.length} ${lang==="id"?"KARYA":"WORKS"}`;
+    $("#art-grid").innerHTML = shown.map((w, i) => {
+      const originalIndex = artworks.indexOf(w);
+      const image = w.image || "";
+      return `<article class="art-card reveal is-visible" tabindex="0" role="button" aria-label="${safe(w.title)}" data-index="${originalIndex}">
+        <div class="art-image"><img loading="lazy" src="${safe(image)}" alt="${safe(w.title)} by Adwin Lambert"><span class="art-status">${labelStatus(w.status)}</span></div>
+        <div class="art-caption"><div><h3>${safe(w.title)}</h3><p>${safe(w.dimensions || "")}${w.medium ? " · "+safe(w.medium) : ""}</p></div><span class="art-year">${safe(w.year || "")}</span></div>
+      </article>`;
+    }).join("");
+    $("#load-more").hidden = shown.length >= list.length;
+    $("#empty-state").hidden = list.length !== 0;
+    $$(".art-card").forEach(card => {
+      const open = () => openLightbox(Number(card.dataset.index));
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
+
+  function fillLightbox(w) {
+    $("#lightbox-image").src = w.image || "";
+    $("#lightbox-image").alt = w.title || "Artwork";
+    $("#lightbox-year").textContent = `${lang==="id"?"TAHUN":"YEAR"} · ${w.year || ""}`;
+    $("#lightbox-title").textContent = w.title || "";
+    $("#lightbox-description").textContent = text(w.description_en, w.description_id);
+    $("#lightbox-medium").textContent = w.medium || "—";
+    $("#lightbox-size").textContent = w.dimensions || "—";
+    $("#lightbox-status").textContent = labelStatus(w.status);
+    $("#price-row").hidden = !w.price;
+    $("#lightbox-price").textContent = w.price || "";
+  }
+  function openLightbox(index) {
+    currentArtwork = artworks[index];
+    if (!currentArtwork) return;
+    fillLightbox(currentArtwork);
+    $("#lightbox").classList.add("open");
+    $("#lightbox").setAttribute("aria-hidden","false");
+    document.body.classList.add("lightbox-open");
+    $("#lightbox-close").focus();
+  }
+  function closeLightbox() {
+    $("#lightbox").classList.remove("open");
+    $("#lightbox").setAttribute("aria-hidden","true");
+    document.body.classList.remove("lightbox-open");
+    currentArtwork = null;
+  }
+
+  function renderExhibitions() {
+    const grouped = new Map();
+    exhibitions.forEach(item => {
+      const year = String(item.year || "—");
+      if (!grouped.has(year)) grouped.set(year, []);
+      grouped.get(year).push(item);
+    });
+    const years = [...grouped.keys()].sort((a,b) => Number(b.split(/[–-]/)[0]) - Number(a.split(/[–-]/)[0]));
+    $("#exhibition-list").innerHTML = years.map(year => `<div class="exhibition-year reveal">
+      <strong>${safe(year)}</strong><div class="exhibition-items">${grouped.get(year).map(item => `<article class="exhibition-item">
+        <h3>${safe(item.title)}</h3><p>${safe([item.type,item.venue,item.location].filter(Boolean).join(" · "))}</p>
+      </article>`).join("")}</div></div>`).join("");
+    observeReveals();
+  }
+
+  function setupFilters() {
+    $$(".filter").forEach(button => button.addEventListener("click", () => {
+      $$(".filter").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      activeFilter = button.dataset.filter;
+      visibleCount = 9;
+      renderWorks();
+    }));
+    $("#available-only").addEventListener("change", e => {
+      availableOnly = e.target.checked;
+      visibleCount = 9;
+      renderWorks();
+    });
+    $("#load-more").addEventListener("click", () => { visibleCount += 9; renderWorks(); });
+  }
+
+  function setupNavigation() {
+    const drawer = $("#mobile-drawer");
+    const open = () => { drawer.classList.add("open"); drawer.setAttribute("aria-hidden","false"); document.body.classList.add("menu-open"); $("#menu-toggle").setAttribute("aria-expanded","true"); };
+    const close = () => { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); document.body.classList.remove("menu-open"); $("#menu-toggle").setAttribute("aria-expanded","false"); };
+    $("#menu-toggle").addEventListener("click", open);
+    $("#menu-close").addEventListener("click", close);
+    $("#drawer-backdrop").addEventListener("click", close);
+    $$(".drawer-panel a").forEach(a => a.addEventListener("click", close));
+    $("#lang-switch").addEventListener("click", () => { lang = lang === "en" ? "id" : "en"; applyLanguage(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { close(); closeLightbox(); } });
+    $("#lightbox-close").addEventListener("click", closeLightbox);
+    $("#lightbox-backdrop").addEventListener("click", closeLightbox);
+  }
+
+  function setupMotion() {
+    const progress = $("#scroll-progress"), header = $("#navbar");
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = `${max > 0 ? scrollY / max * 100 : 0}%`;
+      header.classList.toggle("scrolled", scrollY > 24);
+    };
+    addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window && !reduced) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+      }), {threshold:.12});
+      window.revealObserver = observer;
+      observeReveals();
+    } else $$(".reveal").forEach(el => el.classList.add("is-visible"));
+
+    if (!reduced && matchMedia("(pointer:fine)").matches) {
+      const hero = $("#hero-parallax");
+      addEventListener("scroll", () => {
+        const rect = hero.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < innerHeight) hero.style.transform = `translateY(${(rect.top - innerHeight/2) * -.025}px)`;
+      }, {passive:true});
+    }
+
+    const sections = ["statement","buma","works","exhibitions","contact"].map(id => document.getElementById(id));
+    if ("IntersectionObserver" in window) {
+      const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) $$(".nav-link").forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#"+entry.target.id));
+      }), {rootMargin:"-35% 0px -55% 0px"});
+      sections.forEach(s => s && navObserver.observe(s));
+    }
+  }
+
+  function observeReveals() {
+    if (window.revealObserver) $$(".reveal:not(.is-visible)").forEach(el => window.revealObserver.observe(el));
+  }
+
+  function setupSpores() {
+    const canvas = $("#spore-canvas"), ctx = canvas.getContext("2d");
+    let width=0,height=0,particles=[];
+    const resize=()=>{const dpr=Math.min(devicePixelRatio||1,2);width=innerWidth;height=innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(55,Math.floor(width/22))},()=>({x:Math.random()*width,y:Math.random()*height,r:Math.random()*1.7+.4,s:Math.random()*.22+.06,a:Math.random()*.38+.08,p:Math.random()*6.28}));};
+    let frame;
+    const draw=()=>{ctx.clearRect(0,0,width,height);particles.forEach(p=>{p.y-=p.s;p.x+=Math.sin(p.p+=.006)*.12;if(p.y<-5){p.y=height+5;p.x=Math.random()*width;}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(45,212,191,${p.a})`;ctx.shadowBlur=12;ctx.shadowColor="rgba(45,212,191,.45)";ctx.fill();});frame=requestAnimationFrame(draw);};
+    resize();addEventListener("resize",resize);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)draw();
+    document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(frame);}else if(!matchMedia("(prefers-reduced-motion: reduce)").matches)draw();});
+  }
+
+  async function init() {
+    try {
+      const urls = ["data/artworks.json","data/artist.json","data/buma.json","data/exhibitions.json"];
+      const [a,p,b,e] = await Promise.all(urls.map(url => fetch(url).then(r => { if(!r.ok) throw new Error(`Unable to load ${url}`); return r.json(); })));
+      artworks = Array.isArray(a.artworks) ? a.artworks : [];
+      artist = p || {}; buma = b || {}; exhibitions = Array.isArray(e.exhibitions) ? e.exhibitions : [];
+      const featured = artworks.find(w => w.featured && w.status !== "sold" && w.image) || artworks.find(w => w.image);
+      if (featured) {
+        $("#hero-image").src = featured.image;
+        $("#hero-image").alt = `${featured.title} — Adwin Lambert`;
+        $("#hero-title").textContent = featured.title || "";
+        $("#hero-meta").textContent = [featured.year,featured.dimensions].filter(Boolean).join(" · ");
+      }
+      $("#brand-name").textContent = (artist.display_name || "Adwin Lambert").trim().toUpperCase();
+      if (artist.email) { $("#contact-email").href = `mailto:${artist.email}`; $("#contact-email").textContent = `${artist.email} ↗`; }
+      if (artist.instagram) $("#instagram-link").href = artist.instagram;
+      $("#current-year").textContent = new Date().getFullYear();
+      applyLanguage();
+      observeReveals();
+    } catch (error) {
+      console.error(error);
+      $("#art-grid").innerHTML = `<p class="empty-state">${lang==="id"?"Konten portofolio belum bisa dimuat. Coba muat ulang halaman.":"Portfolio content could not be loaded. Please refresh the page."}</p>`;
+    }
+  }
+
+  setupFilters();
+  setupNavigation();
+  setupMotion();
+  setupSpores();
+  init();
+})();
