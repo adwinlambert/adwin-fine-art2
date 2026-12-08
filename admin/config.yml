@@ -8,8 +8,8 @@ backend:
 
 media_folder: "media/uploads"
 public_folder: "/media/uploads"
-site_url: "https://YOUR-NETLIFY-SITE.netlify.app"
-display_url: "https://YOUR-NETLIFY-SITE.netlify.app"
+site_url: "https://adwin-lambert-fine-art.netlify.app"
+display_url: "https://adwin-lambert-fine-art.netlify.app"
 
 publish_mode: editorial_workflow
 locale: "en"
