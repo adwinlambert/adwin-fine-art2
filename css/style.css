@@ -35,3 +35,40 @@ main,.site-footer{position:relative;z-index:1}.section-shell{padding-left:clamp(
 .bio-stat span{font-size:8px;line-height:1.6;letter-spacing:.13em;color:var(--sage);max-width:150px}
 .bio-address{font:400 15px/1.8 var(--sans)!important;color:var(--sage)!important}
 @media(max-width:700px){.bio-stats{gap:14px}.bio-stat strong{font-size:38px}.bio-stat span{font-size:7px}}
+
+/* Header spacing refinement */
+.site-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: clamp(22px, 3vw, 48px);
+  padding-left: clamp(24px, 4vw, 64px);
+  padding-right: clamp(24px, 4vw, 64px);
+}
+
+.desktop-nav {
+  justify-content: center;
+  gap: clamp(12px, 1.8vw, 26px);
+  min-width: 0;
+}
+
+.nav-link {
+  white-space: nowrap;
+  font-size: 9px;
+}
+
+.header-actions {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
+/* Switch to compact navigation on narrower screens */
+@media (max-width: 1050px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
