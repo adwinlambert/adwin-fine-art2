@@ -13,7 +13,6 @@
     $$("[data-en][data-id]").forEach(el => { el.innerHTML = lang === "id" ? el.dataset.id : el.dataset.en; });
     $("#lang-switch").textContent = lang === "en" ? "EN / ID" : "ID / EN";
     $("#artist-statement").textContent = text(artist.statement_en, artist.statement_id);
-    $("#bio-name").textContent = artist.name || "";
     $("#education").textContent = text(artist.education_en, artist.education_id);
     $("#buma-title").textContent = buma.title || "The World of Buma";
     $("#buma-subtitle").textContent = text(buma.subtitle_en, buma.subtitle_id);
@@ -220,9 +219,9 @@
       const currentYear = new Date().getFullYear();
       const exhibitionYears = exhibitions.map(item => Number(item.year)).filter(year => Number.isFinite(year) && year > 0);
       const firstDocumentedYear = exhibitionYears.length ? Math.min(...exhibitionYears) : null;
-      $("#exhibition-total").textContent = exhibitions.length;
-      $("#practice-years").textContent = firstDocumentedYear ? `${Math.max(1, currentYear - firstDocumentedYear)}+` : "—";
-      $("#current-year").textContent = currentYear;
+      if ($("#exhibition-total")) $("#exhibition-total").textContent = exhibitions.length;
+      if ($("#practice-years")) $("#practice-years").textContent = firstDocumentedYear ? `${Math.max(1, currentYear - firstDocumentedYear)}+` : "—";
+      if ($("#current-year")) $("#current-year").textContent = currentYear;
       applyLanguage();
       observeReveals();
     } catch (error) {
