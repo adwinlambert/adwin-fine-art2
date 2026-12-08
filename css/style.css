@@ -119,3 +119,20 @@ main,.site-footer{position:relative;z-index:1}.section-shell{padding-left:clamp(
   }
 }
 
+/* Artist portrait */
+.bio-profile-photo {
+  display: block;
+  width: clamp(190px, 24vw, 280px);
+  height: auto;
+  object-fit: contain;
+  margin-top: 28px;
+  background: transparent;
+}
+
+@media (max-width: 700px) {
+  .bio-profile-photo {
+    width: min(230px, 75%);
+    margin-top: 22px;
+  }
+}
+
