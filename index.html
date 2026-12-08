@@ -19,6 +19,7 @@
     <a class="brand" href="#hero"><i></i><span id="brand-name">ADWIN LAMBERT</span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a class="nav-link" href="#statement" data-en="Statement" data-id="Pernyataan">Statement</a>
+      <a class="nav-link" href="#biography" data-en="Biography" data-id="Biografi">Biography</a>
       <a class="nav-link" href="#buma" data-en="The World of Buma" data-id="Dunia Buma">The World of Buma</a>
       <a class="nav-link" href="#works" data-en="Selected Works" data-id="Karya Pilihan">Selected Works</a>
       <a class="nav-link" href="#exhibitions" data-en="Exhibitions" data-id="Pameran">Exhibitions</a>
@@ -35,6 +36,7 @@
     <nav class="drawer-panel" aria-label="Mobile navigation">
       <div class="drawer-top"><span>MENU</span><button id="menu-close" type="button" aria-label="Close menu">×</button></div>
       <a href="#statement" data-en="Statement" data-id="Pernyataan">Statement</a>
+      <a href="#biography" data-en="Biography" data-id="Biografi">Biography</a>
       <a href="#buma" data-en="The World of Buma" data-id="Dunia Buma">The World of Buma</a>
       <a href="#works" data-en="Selected Works" data-id="Karya Pilihan">Selected Works</a>
       <a href="#exhibitions" data-en="Exhibitions" data-id="Pameran">Exhibitions</a>
@@ -75,8 +77,28 @@
       </div>
     </section>
 
+    <section class="bio-section section-shell" id="biography">
+      <div class="section-kicker reveal">02 / <span data-en="BIOGRAPHY & EDUCATION" data-id="BIOGRAFI & PENDIDIKAN">BIOGRAPHY & EDUCATION</span></div>
+      <div class="bio-layout">
+        <div class="bio-heading reveal"><p class="eyebrow" data-en="THE ARTIST" data-id="SENIMAN">THE ARTIST</p><h2 data-en="Adwin<br><em>Lambert.</em>" data-id="Adwin<br><em>Lambert.</em>">Adwin<br><em>Lambert.</em></h2></div>
+        <div class="bio-details reveal">
+          <small data-en="BORN" data-id="LAHIR">BORN</small><p>Jakarta · 16 September 1996</p>
+          <div class="bio-rule"></div>
+          <small data-en="EDUCATION" data-id="PENDIDIKAN">EDUCATION</small><p id="education"></p>
+          <div class="bio-rule"></div>
+          <div class="bio-stats">
+            <div class="bio-stat"><strong id="exhibition-total">—</strong><span data-en="EXHIBITIONS" data-id="PAMERAN">EXHIBITIONS</span></div>
+            <div class="bio-stat"><strong id="practice-years">—</strong><span data-en="YEARS OF DOCUMENTED PRACTICE" data-id="TAHUN AKTIVITAS TERCATAT">YEARS OF DOCUMENTED PRACTICE</span></div>
+          </div>
+          <div class="bio-rule"></div>
+          <small data-en="STUDIO BASE" data-id="LOKASI STUDIO">STUDIO BASE</small>
+          <p class="bio-address">Jl. Margo Rejo no. 45, Mejing Kidul, Ambarketawang, Gamping, Sleman, DIY, Indonesia, 55291</p>
+        </div>
+      </div>
+    </section>
+
     <section class="buma-section section-shell" id="buma">
-      <div class="section-kicker reveal">02 / <span data-en="THE WORLD OF BUMA" data-id="DUNIA BUMA">THE WORLD OF BUMA</span></div>
+      <div class="section-kicker reveal">03 / <span data-en="THE WORLD OF BUMA" data-id="DUNIA BUMA">THE WORLD OF BUMA</span></div>
       <div class="buma-layout">
         <div class="buma-characters reveal"><div class="buma-character-aura"></div><img src="media/uploads/buma-poses.png" alt="Buma in four different poses" loading="lazy"></div>
         <div class="buma-copy reveal">
@@ -89,7 +111,7 @@
     </section>
 
     <section class="works-section section-shell" id="works">
-      <div class="section-kicker reveal">03 / <span data-en="SELECTED & RECENT WORKS" data-id="KARYA PILIHAN & TERBARU">SELECTED & RECENT WORKS</span></div>
+      <div class="section-kicker reveal">04 / <span data-en="SELECTED & RECENT WORKS" data-id="KARYA PILIHAN & TERBARU">SELECTED & RECENT WORKS</span></div>
       <div class="section-heading reveal"><h2 data-en="Paintings <em>& explorations.</em>" data-id="Lukisan <em>& eksplorasi.</em>">Paintings <em>& explorations.</em></h2><p data-en="Select a work to discover its details." data-id="Pilih karya untuk melihat detailnya.">Select a work to discover its details.</p></div>
       <div class="filter-bar reveal" id="filter-bar">
         <button class="filter active" data-filter="all" data-en="All works" data-id="Semua karya">All works</button>
@@ -107,25 +129,19 @@
     </section>
 
     <section class="exhibitions-section section-shell" id="exhibitions">
-      <div class="section-kicker reveal">04 / <span data-en="EXHIBITION HISTORY" data-id="RIWAYAT PAMERAN">EXHIBITION HISTORY</span></div>
+      <div class="section-kicker reveal">05 / <span data-en="EXHIBITION HISTORY" data-id="RIWAYAT PAMERAN">EXHIBITION HISTORY</span></div>
       <div class="section-heading reveal"><h2 data-en="In good<br><em>company.</em>" data-id="Bertemu dalam<br><em>ruang seni.</em>">In good<br><em>company.</em></h2><p data-en="Selected exhibitions, collaborations, and presentations." data-id="Pilihan pameran, kolaborasi, dan presentasi karya.">Selected exhibitions, collaborations, and presentations.</p></div>
       <div class="exhibition-list" id="exhibition-list"></div>
     </section>
 
-    <section class="bio-section section-shell" id="biography">
-      <div class="section-kicker reveal">05 / <span data-en="BIOGRAPHY & EDUCATION" data-id="BIOGRAFI & PENDIDIKAN">BIOGRAPHY & EDUCATION</span></div>
-      <div class="bio-layout">
-        <div class="bio-heading reveal"><p class="eyebrow" data-en="THE ARTIST" data-id="SENIMAN">THE ARTIST</p><h2 data-en="Adwin<br><em>Lambert.</em>" data-id="Adwin<br><em>Lambert.</em>">Adwin<br><em>Lambert.</em></h2></div>
-        <div class="bio-details reveal"><p id="bio-name"></p><div class="bio-rule"></div><small data-en="EDUCATION" data-id="PENDIDIKAN">EDUCATION</small><p id="education"></p><div class="bio-rule"></div><small data-en="BASED IN" data-id="BERDOMISILI">BASED IN</small><p>Yogyakarta, Indonesia</p></div>
-      </div>
-    </section>
+
 
     <section class="contact-section section-shell" id="contact">
       <div class="section-kicker reveal">06 / <span data-en="GET IN TOUCH" data-id="HUBUNGI">GET IN TOUCH</span></div>
       <p class="eyebrow reveal" data-en="FOR COLLECTORS, CURATORS & THE CURIOUS" data-id="UNTUK KOLEKTOR, KURATOR & SIAPA PUN YANG TERTARIK">FOR COLLECTORS, CURATORS & THE CURIOUS</p>
       <h2 class="reveal" data-en="For conversations<br>about <em>art & ideas.</em>" data-id="Mari berbincang<br>tentang <em>seni & gagasan.</em>">For conversations<br>about <em>art & ideas.</em></h2>
-      <a id="contact-email" class="contact-email reveal" href="mailto:">Contact the artist ↗</a>
-      <div class="contact-bottom"><span>YOGYAKARTA, INDONESIA</span><a id="instagram-link" href="#" target="_blank" rel="noopener">INSTAGRAM ↗</a></div>
+      <a id="contact-email" class="contact-email reveal" href="mailto:">Contact the artist</a>
+      <div class="contact-bottom"><span>YOGYAKARTA, INDONESIA</span><a id="instagram-link" class="instagram-link" href="#" target="_blank" rel="noopener">@adwinlambert <span>INSTAGRAM ↗</span></a></div>
     </section>
   </main>
 
