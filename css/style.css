@@ -72,3 +72,50 @@ main,.site-footer{position:relative;z-index:1}.section-shell{padding-left:clamp(
   }
 }
 
+/* FINAL HEADER NAVIGATION */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding-left: clamp(24px, 4vw, 64px);
+  padding-right: clamp(24px, 4vw, 64px);
+}
+
+.brand {
+  flex: 0 0 auto;
+  font-size: 15px;
+  letter-spacing: .18em;
+}
+
+.desktop-nav {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 19px;
+  min-width: 0;
+}
+
+.nav-link {
+  font-size: 8.5px;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.header-actions {
+  flex: 0 0 auto;
+  margin-left: 8px;
+}
+
+@media (max-width: 1100px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
