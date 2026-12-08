@@ -153,7 +153,7 @@
       }, {passive:true});
     }
 
-    const sections = ["statement","buma","works","exhibitions","contact"].map(id => document.getElementById(id));
+    const sections = ["statement","biography","buma","works","exhibitions","contact"].map(id => document.getElementById(id));
     if ("IntersectionObserver" in window) {
       const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
         if (entry.isIntersecting) $$(".nav-link").forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#"+entry.target.id));
@@ -215,9 +215,14 @@
         $("#hero-meta").textContent = [featured.year,featured.dimensions].filter(Boolean).join(" · ");
       }
       $("#brand-name").textContent = (artist.display_name || "Adwin Lambert").trim().toUpperCase();
-      if (artist.email) { $("#contact-email").href = `mailto:${artist.email}`; $("#contact-email").textContent = `${artist.email} ↗`; }
-      if (artist.instagram) $("#instagram-link").href = artist.instagram;
-      $("#current-year").textContent = new Date().getFullYear();
+      if (artist.email) { $("#contact-email").href = `mailto:${artist.email}`; $("#contact-email").textContent = artist.email; }
+      if (artist.instagram) $("#instagram-link").href = artist.instagram.startsWith("http") ? artist.instagram : `https://instagram.com/${artist.instagram.replace(/^@/,"")}`;
+      const currentYear = new Date().getFullYear();
+      const exhibitionYears = exhibitions.map(item => Number(item.year)).filter(year => Number.isFinite(year) && year > 0);
+      const firstDocumentedYear = exhibitionYears.length ? Math.min(...exhibitionYears) : null;
+      $("#exhibition-total").textContent = exhibitions.length;
+      $("#practice-years").textContent = firstDocumentedYear ? `${Math.max(1, currentYear - firstDocumentedYear)}+` : "—";
+      $("#current-year").textContent = currentYear;
       applyLanguage();
       observeReveals();
     } catch (error) {
