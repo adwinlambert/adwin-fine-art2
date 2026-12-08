@@ -1,0 +1,91 @@
+# Replace YOUR_GITHUB_USERNAME with the GitHub account that owns this repository.
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/adwin-fine-art
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: "media/uploads"
+public_folder: "/media/uploads"
+site_url: "https://YOUR-NETLIFY-SITE.netlify.app"
+display_url: "https://YOUR-NETLIFY-SITE.netlify.app"
+
+publish_mode: editorial_workflow
+locale: "en"
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: "artist"
+    label: "Artist Profile & Statement"
+    files:
+      - name: "profile"
+        label: "Artist Profile"
+        file: "data/artist.json"
+        format: "json"
+        fields:
+          - { label: "Full Name", name: "name", widget: "string" }
+          - { label: "Display Name", name: "display_name", widget: "string" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+          - { label: "Education (English)", name: "education_en", widget: "string" }
+          - { label: "Education (Indonesia)", name: "education_id", widget: "string" }
+          - { label: "Artist Statement (English)", name: "statement_en", widget: "text" }
+          - { label: "Artist Statement (Indonesia)", name: "statement_id", widget: "text" }
+  - name: "buma"
+    label: "The World of Buma"
+    files:
+      - name: "story"
+        label: "Buma Story"
+        file: "data/buma.json"
+        format: "json"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle (English)", name: "subtitle_en", widget: "string" }
+          - { label: "Subtitle (Indonesia)", name: "subtitle_id", widget: "string" }
+          - { label: "Story (English)", name: "body_en", widget: "text" }
+          - { label: "Story (Indonesia)", name: "body_id", widget: "text" }
+  - name: "artworks"
+    label: "Fine Artworks"
+    files:
+      - name: "artwork_list"
+        label: "Artwork Collection"
+        file: "data/artworks.json"
+        format: "json"
+        fields:
+          - label: "Artworks"
+            name: "artworks"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.year}}"
+            fields:
+              - { label: "Artwork Title", name: "title", widget: "string" }
+              - { label: "Year", name: "year", widget: "number", value_type: "int" }
+              - { label: "Dimensions", name: "dimensions", widget: "string" }
+              - { label: "Medium", name: "medium", widget: "string", default: "Acrylic on canvas" }
+              - { label: "Artwork Image", name: "image", widget: "image" }
+              - { label: "English Description", name: "description_en", widget: "text", required: false }
+              - { label: "Indonesian Description", name: "description_id", widget: "text", required: false }
+              - { label: "Availability", name: "status", widget: "select", options: [ { label: "Available", value: "available" }, { label: "Sold", value: "sold" } ], default: "available" }
+              - { label: "Price (optional)", name: "price", widget: "string", required: false }
+              - { label: "Featured", name: "featured", widget: "boolean", default: false }
+  - name: "exhibitions"
+    label: "Exhibitions"
+    files:
+      - name: "exhibition_list"
+        label: "Exhibition History"
+        file: "data/exhibitions.json"
+        format: "json"
+        fields:
+          - label: "Exhibitions"
+            name: "exhibitions"
+            widget: "list"
+            summary: "{{fields.year}} — {{fields.title}}"
+            fields:
+              - { label: "Year", name: "year", widget: "number", value_type: "int" }
+              - { label: "Exhibition Title", name: "title", widget: "string" }
+              - { label: "Type", name: "type", widget: "string" }
+              - { label: "Venue", name: "venue", widget: "string", required: false }
+              - { label: "Location", name: "location", widget: "string" }
