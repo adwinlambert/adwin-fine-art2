@@ -53,6 +53,29 @@
     });
   }
 
+  /* Instagram DM inquiry button */
+  function getInstagramHandle(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    const match = raw.match(/(?:instagram\.com\/|ig\.me\/m\/)?@?([A-Za-z0-9._]+)/i);
+    return match ? match[1].replace(/\/$/, "") : "";
+  }
+
+  function ensureInstagramInquiryButton() {
+    const info = $(".lightbox-info");
+    if (!info || $("#instagram-inquiry")) return;
+    const button = document.createElement("a");
+    button.id = "instagram-inquiry";
+    button.className = "instagram-inquiry";
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+    button.textContent = "Inquire via Instagram DM";
+    button.hidden = true;
+    const details = info.querySelector("dl");
+    if (details) details.insertAdjacentElement("afterend", button);
+    else info.appendChild(button);
+  }
+
   function fillLightbox(w) {
     $("#lightbox-image").src = w.image || "";
     $("#lightbox-image").alt = w.title || "Artwork";
@@ -64,7 +87,23 @@
     $("#lightbox-status").textContent = labelStatus(w.status);
     $("#price-row").hidden = !w.price;
     $("#lightbox-price").textContent = w.price || "";
+
+    ensureInstagramInquiryButton();
+    const inquiryButton = $("#instagram-inquiry");
+    const instagramHandle = getInstagramHandle(artist.instagram);
+    const isAvailable = String(w.status || "").toLowerCase() === "available";
+    if (inquiryButton) {
+      inquiryButton.hidden = !isAvailable || !instagramHandle;
+      if (isAvailable && instagramHandle) {
+        const message = `Hello, I’m interested in acquiring “${w.title || "this artwork"}”. Could you share more details?`;
+        inquiryButton.href = `https://ig.me/m/${instagramHandle}?text=${encodeURIComponent(message)}`;
+        inquiryButton.setAttribute("aria-label", `Inquire about ${w.title || "this artwork"} via Instagram direct message`);
+      } else {
+        inquiryButton.removeAttribute("href");
+      }
+    }
   }
+
   function openLightbox(index) {
     currentArtwork = artworks[index];
     if (!currentArtwork) return;
