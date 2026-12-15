@@ -89,7 +89,7 @@
       "year": 2025,
       "dimensions": "50 × 50 cm",
       "image": "/media/artworks/07-portrait-of-jeva.jpg",
-      "price": "431",
+      "price": "$431",
       "description_en": "",
       "description_id": ""
     },
@@ -101,7 +101,7 @@
       "year": 2025,
       "dimensions": "50 × 50 cm",
       "image": "/media/artworks/08-a-safe-heaven.jpg",
-      "price": "431",
+      "price": "$431",
       "description_en": "",
       "description_id": ""
     },
@@ -113,7 +113,7 @@
       "year": 2024,
       "dimensions": "80 × 100 cm",
       "image": "/media/artworks/09-inti-the-wild.jpg",
-      "price": "575",
+      "price": "$575",
       "description_en": "",
       "description_id": ""
     },
@@ -125,7 +125,7 @@
       "year": 2024,
       "dimensions": "70 × 80 cm",
       "image": "/media/artworks/10-feel-safe.jpg",
-      "price": "513",
+      "price": "$513",
       "description_en": "",
       "description_id": ""
     },
@@ -137,7 +137,7 @@
       "year": 2025,
       "dimensions": "50 × 50 cm",
       "image": "/media/artworks/11-manifesting.jpg",
-      "price": "375",
+      "price": "$375",
       "description_en": "",
       "description_id": ""
     },
@@ -149,7 +149,7 @@
       "year": 2025,
       "dimensions": "50 × 50 cm",
       "image": "/media/artworks/12-portrait-of-buma.jpg",
-      "price": "375",
+      "price": "$375",
       "description_en": "",
       "description_id": ""
     },
@@ -161,7 +161,7 @@
       "year": 2024,
       "dimensions": "50 × 50 cm",
       "image": "/media/artworks/13-time-to-go.jpg",
-      "price": "375",
+      "price": "$678",
       "description_en": "",
       "description_id": ""
     },
@@ -173,7 +173,7 @@
       "year": 2024,
       "dimensions": "100 × 80 cm",
       "image": "/media/artworks/14-love-shot.jpg",
-      "price": "678",
+      "price": "$375",
       "description_en": "",
       "description_id": ""
     },
@@ -185,7 +185,7 @@
       "year": 2024,
       "dimensions": "60 × 80 cm",
       "image": "/media/artworks/15-secret-night-of-jungle.jpg",
-      "price": "438",
+      "price": "$438",
       "description_en": "",
       "description_id": ""
     },
@@ -197,7 +197,7 @@
       "year": 2024,
       "dimensions": "50 × 50 cm",
       "image": "/media/artworks/16-night-and-cold.jpg",
-      "price": "344",
+      "price": "$344",
       "description_en": "",
       "description_id": ""
     },
@@ -233,7 +233,7 @@
       "year": 2024,
       "dimensions": "50 × 50 cm",
       "image": "/media/artworks/19-sky-journey.jpg",
-      "price": "375",
+      "price": "$375",
       "description_en": "",
       "description_id": ""
     },
@@ -245,7 +245,7 @@
       "year": 2024,
       "dimensions": "50 × 50 cm",
       "image": "/media/artworks/20-facing-dragon.jpg",
-      "price": "344",
+      "price": "$344",
       "description_en": "",
       "description_id": ""
     },
@@ -257,7 +257,7 @@
       "year": 2024,
       "dimensions": "85 × 100 cm",
       "image": "/media/artworks/21-gathering.jpg",
-      "price": "678",
+      "price": "$678",
       "description_en": "",
       "description_id": ""
     },
@@ -269,7 +269,7 @@
       "year": 2024,
       "dimensions": "50 × 50 cm",
       "image": "/media/artworks/22-talking-with-koi.jpg",
-      "price": "375",
+      "price": "$375",
       "description_en": "",
       "description_id": ""
     },
@@ -293,7 +293,7 @@
       "year": 2024,
       "dimensions": "100 × 100 cm",
       "image": "/media/artworks/24-stranger-thing.jpg",
-      "price": "748",
+      "price": "$748",
       "description_en": "",
       "description_id": ""
     },
@@ -305,7 +305,7 @@
       "year": 2024,
       "dimensions": "100 × 100 cm",
       "image": "/media/artworks/25-time-fishing.jpg",
-      "price": "748",
+      "price": "$748",
       "description_en": "",
       "description_id": ""
     },
@@ -341,7 +341,7 @@
       "year": 2024,
       "dimensions": "100 × 80 cm",
       "image": "/media/artworks/28-lost-together.jpg",
-      "price": "678",
+      "price": "$678",
       "description_en": "",
       "description_id": ""
     },
@@ -353,7 +353,7 @@
       "year": 2024,
       "dimensions": "60 × 60 cm",
       "image": "/media/artworks/29-looking-at-the-moon.jpg",
-      "price": "375",
+      "price": "$375",
       "description_en": "",
       "description_id": ""
     },
@@ -365,7 +365,7 @@
       "year": 2024,
       "dimensions": "60 × 60 cm",
       "image": "/media/artworks/30-waiting-for-birth.jpg",
-      "price": "375",
+      "price": "$375",
       "description_en": "",
       "description_id": ""
     }
