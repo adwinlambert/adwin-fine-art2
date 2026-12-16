@@ -53,65 +53,87 @@
     });
   }
 
-  /* Instagram DM inquiry button */
-  
-function getInstagramHandle(value) {
-  const raw = String(value || "").trim();
-  if (!raw) return "";
+  /* Artwork inquiry buttons */
+  function getInstagramHandle(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
 
-  if (/^https?:\/\//i.test(raw)) {
-    try {
-      const url = new URL(raw);
-      const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    if (/^https?:\/\//i.test(raw)) {
+      try {
+        const url = new URL(raw);
+        const host = url.hostname.toLowerCase().replace(/^www\./, "");
 
-      if (host === "instagram.com" || host === "m.instagram.com") {
-        return (url.pathname.split("/").filter(Boolean)[0] || "").replace(/^@/, "");
+        if (host === "instagram.com" || host === "m.instagram.com") {
+          return (url.pathname.split("/").filter(Boolean)[0] || "").replace(/^@/, "");
+        }
+
+        if (host === "ig.me") {
+          return (url.pathname.split("/").filter(Boolean).pop() || "").replace(/^@/, "");
+        }
+
+        return "";
+      } catch {
+        return "";
       }
-
-      if (host === "ig.me") {
-        return (url.pathname.split("/").filter(Boolean).pop() || "").replace(/^@/, "");
-      }
-
-      return "";
-    } catch {
-      return "";
     }
+
+    return raw.replace(/^@/, "").replace(/^\/+|\/+$/g, "");
   }
 
-  return raw.replace(/^@/, "").replace(/^\/+|\/+$/g, "");
-}
-
-
-  function ensureInstagramInquiryButton() {
+  function ensureInquiryButtons() {
     const info = $(".lightbox-info");
-    if (!info || $("#instagram-inquiry")) return;
-    const button = document.createElement("a");
-    button.id = "instagram-inquiry";
-    button.className = "instagram-inquiry";
-    button.target = "_blank";
-    button.rel = "noopener noreferrer";
-    button.textContent = "Copy Message & Open Instagram";
-button.hidden = true;
+    if (!info) return;
 
-button.addEventListener("click", () => {
-  const artwork = currentArtwork;
-  if (!artwork || !navigator.clipboard?.writeText) return;
-
-  const message = `Hello, I’m interested in acquiring “${artwork.title || "this artwork"}”. Could you share more details?`;
-
-  navigator.clipboard.writeText(message).then(() => {
-    button.textContent = "Message Copied — Paste in DM";
-    button.setAttribute(
-      "aria-label",
-      "Message copied. Paste it into the Instagram chat."
-    );
-  }).catch(() => {
-    button.textContent = "Open Instagram DM";
-  });
-});
     const details = info.querySelector("dl");
-    if (details) details.insertAdjacentElement("afterend", button);
-    else info.appendChild(button);
+
+    if (!$("#whatsapp-inquiry")) {
+      const button = document.createElement("a");
+      button.id = "whatsapp-inquiry";
+      button.className = "instagram-inquiry";
+      button.target = "_blank";
+      button.rel = "noopener noreferrer";
+      button.textContent = "Inquire via WhatsApp";
+      button.hidden = true;
+
+      if (details) details.insertAdjacentElement("afterend", button);
+      else info.appendChild(button);
+    }
+
+    if (!$("#instagram-inquiry")) {
+      const button = document.createElement("a");
+      button.id = "instagram-inquiry";
+      button.className = "instagram-inquiry";
+      button.target = "_blank";
+      button.rel = "noopener noreferrer";
+      button.textContent = "Inquire via Instagram DM";
+      button.hidden = true;
+
+      // Copy the artwork-specific message when the visitor opens Instagram DM.
+      button.addEventListener("click", async () => {
+        const message = button.dataset.copyMessage || "";
+        if (!message) return;
+
+        try {
+          await navigator.clipboard.writeText(message);
+        } catch (error) {
+          // Fallback for browsers where Clipboard API is unavailable.
+          const temporary = document.createElement("textarea");
+          temporary.value = message;
+          temporary.setAttribute("readonly", "");
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+          document.body.appendChild(temporary);
+          temporary.select();
+          try { document.execCommand("copy"); } catch (_) {}
+          temporary.remove();
+        }
+      });
+
+      const whatsappButton = $("#whatsapp-inquiry");
+      if (whatsappButton) whatsappButton.insertAdjacentElement("afterend", button);
+      else if (details) details.insertAdjacentElement("afterend", button);
+      else info.appendChild(button);
+    }
   }
 
   function fillLightbox(w) {
@@ -126,22 +148,37 @@ button.addEventListener("click", () => {
     $("#price-row").hidden = !w.price;
     $("#lightbox-price").textContent = w.price || "";
 
-    ensureInstagramInquiryButton();
-    const inquiryButton = $("#instagram-inquiry");
+    ensureInquiryButtons();
+
+    const whatsappButton = $("#whatsapp-inquiry");
+    const instagramButton = $("#instagram-inquiry");
+    const whatsappNumber = "6285156393628";
     const instagramHandle = getInstagramHandle(artist.instagram);
     const isAvailable = String(w.status || "").toLowerCase() === "available";
-    if (inquiryButton) {
-      inquiryButton.hidden = !isAvailable || !instagramHandle;
-      if (isAvailable && instagramHandle) {
-        inquiryButton.href = `https://ig.me/m/${instagramHandle}`;
-inquiryButton.textContent = "Copy Message & Open Instagram";
-inquiryButton.setAttribute(
-  "aria-label",
-  `Copy an inquiry about ${w.title || "this artwork"} and open Instagram direct message`
-);
-        inquiryButton.setAttribute("aria-label", `Inquire about ${w.title || "this artwork"} via Instagram direct message`);
+    const artworkTitle = w.title || "this artwork";
+    const message = `Hello, I'm interested in acquiring "${artworkTitle}". Could you share more details?`;
+
+    if (whatsappButton) {
+      whatsappButton.hidden = !isAvailable;
+
+      if (isAvailable) {
+        whatsappButton.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        whatsappButton.setAttribute("aria-label", `Inquire about ${artworkTitle} via WhatsApp`);
       } else {
-        inquiryButton.removeAttribute("href");
+        whatsappButton.removeAttribute("href");
+      }
+    }
+
+    if (instagramButton) {
+      instagramButton.hidden = !isAvailable || !instagramHandle;
+
+      if (isAvailable && instagramHandle) {
+        instagramButton.href = `https://ig.me/m/${instagramHandle}`;
+        instagramButton.dataset.copyMessage = message;
+        instagramButton.setAttribute("aria-label", `Open Instagram DM to inquire about ${artworkTitle}. Inquiry message copied to clipboard.`);
+      } else {
+        instagramButton.removeAttribute("href");
+        delete instagramButton.dataset.copyMessage;
       }
     }
   }
