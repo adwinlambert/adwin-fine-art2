@@ -54,12 +54,33 @@
   }
 
   /* Instagram DM inquiry button */
-  function getInstagramHandle(value) {
-    const raw = String(value || "").trim();
-    if (!raw) return "";
-    const match = raw.match(/(?:instagram\.com\/|ig\.me\/m\/)?@?([A-Za-z0-9._]+)/i);
-    return match ? match[1].replace(/\/$/, "") : "";
+  
+function getInstagramHandle(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      const url = new URL(raw);
+      const host = url.hostname.toLowerCase().replace(/^www\./, "");
+
+      if (host === "instagram.com" || host === "m.instagram.com") {
+        return (url.pathname.split("/").filter(Boolean)[0] || "").replace(/^@/, "");
+      }
+
+      if (host === "ig.me") {
+        return (url.pathname.split("/").filter(Boolean).pop() || "").replace(/^@/, "");
+      }
+
+      return "";
+    } catch {
+      return "";
+    }
   }
+
+  return raw.replace(/^@/, "").replace(/^\/+|\/+$/g, "");
+}
+
 
   function ensureInstagramInquiryButton() {
     const info = $(".lightbox-info");
