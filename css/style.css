@@ -54,3 +54,36 @@ main,.site-footer{position:relative;z-index:1}.section-shell{padding-left:clamp(
 .instagram-inquiry:hover{background:var(--buma);border-color:var(--buma);color:var(--abyss);transform:translateY(-2px)}
 .instagram-inquiry:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
 .instagram-inquiry[hidden]{display:none!important}
+
+/* Contact links: Instagram and WhatsApp */
+.contact-links {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(22px, 4vw, 56px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.whatsapp-contact {
+  color: var(--buma);
+}
+
+@media (max-width: 700px) {
+  .contact-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .contact-links {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-links .instagram-link {
+    font-size: 25px;
+  }
+}
