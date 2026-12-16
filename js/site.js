@@ -90,8 +90,25 @@ function getInstagramHandle(value) {
     button.className = "instagram-inquiry";
     button.target = "_blank";
     button.rel = "noopener noreferrer";
-    button.textContent = "Inquire via Instagram DM";
-    button.hidden = true;
+    button.textContent = "Copy Message & Open Instagram";
+button.hidden = true;
+
+button.addEventListener("click", () => {
+  const artwork = currentArtwork;
+  if (!artwork || !navigator.clipboard?.writeText) return;
+
+  const message = `Hello, I’m interested in acquiring “${artwork.title || "this artwork"}”. Could you share more details?`;
+
+  navigator.clipboard.writeText(message).then(() => {
+    button.textContent = "Message Copied — Paste in DM";
+    button.setAttribute(
+      "aria-label",
+      "Message copied. Paste it into the Instagram chat."
+    );
+  }).catch(() => {
+    button.textContent = "Open Instagram DM";
+  });
+});
     const details = info.querySelector("dl");
     if (details) details.insertAdjacentElement("afterend", button);
     else info.appendChild(button);
@@ -116,8 +133,12 @@ function getInstagramHandle(value) {
     if (inquiryButton) {
       inquiryButton.hidden = !isAvailable || !instagramHandle;
       if (isAvailable && instagramHandle) {
-        const message = `Hello, I’m interested in acquiring “${w.title || "this artwork"}”. Could you share more details?`;
-        inquiryButton.href = `https://ig.me/m/${instagramHandle}?text=${encodeURIComponent(message)}`;
+        inquiryButton.href = `https://ig.me/m/${instagramHandle}`;
+inquiryButton.textContent = "Copy Message & Open Instagram";
+inquiryButton.setAttribute(
+  "aria-label",
+  `Copy an inquiry about ${w.title || "this artwork"} and open Instagram direct message`
+);
         inquiryButton.setAttribute("aria-label", `Inquire about ${w.title || "this artwork"} via Instagram direct message`);
       } else {
         inquiryButton.removeAttribute("href");
