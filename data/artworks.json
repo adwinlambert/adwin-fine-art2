@@ -12,11 +12,11 @@
     {
       "price": "",
       "description_en": "",
-      "dimensions": "50 × 50 cm",
+      "dimensions": "40 × 40 cm",
       "featured": false,
       "status": "available",
       "medium": "Acrylic on canvas",
-      "title": "Trio",
+      "title": "Grounding Mind",
       "image": "/media/artworks/01-trio.jpg",
       "year": 2025,
       "description_id": ""
@@ -24,11 +24,11 @@
     {
       "price": "",
       "description_en": "",
-      "dimensions": "50 × 50 cm",
+      "dimensions": "40 × 40 cm",
       "featured": false,
       "status": "available",
       "medium": "Acrylic on canvas",
-      "title": "Grounding Mind",
+      "title": "Trio",
       "image": "/media/artworks/02-grounding-mind.jpg",
       "year": 2025,
       "description_id": ""
@@ -136,7 +136,7 @@
       "featured": false,
       "status": "available",
       "medium": "Acrylic on canvas",
-      "title": "Manifesting",
+      "title": "Portrait of Buma",
       "image": "/media/artworks/11-manifesting.jpg",
       "year": 2025,
       "description_id": ""
@@ -148,7 +148,7 @@
       "featured": true,
       "status": "available",
       "medium": "Acrylic on canvas",
-      "title": "Portrait of Buma",
+      "title": "Manifesting",
       "image": "/media/artworks/12-portrait-of-buma.jpg",
       "year": 2025,
       "description_id": ""
@@ -300,23 +300,23 @@
     {
       "price": "$748",
       "description_en": "",
-      "dimensions": "100 × 100 cm",
+      "dimensions": "50 × 50 cm",
       "featured": false,
-      "status": "available",
+      "status": "sold",
       "medium": "Acrylic on canvas",
-      "title": "Time Fishing",
+      "title": "Mimicry",
       "image": "/media/artworks/25-time-fishing.jpg",
       "year": 2024,
       "description_id": ""
     },
     {
-      "price": "",
+      "price": "$748",
       "description_en": "",
-      "dimensions": "100 × 80 cm",
+      "dimensions": "100 × 100 cm",
       "featured": false,
-      "status": "sold",
+      "status": "available",
       "medium": "Acrylic on canvas",
-      "title": "Mimicry",
+      "title": "Time Fishing",
       "image": "/media/artworks/26-mimicry.jpg",
       "year": 2024,
       "description_id": ""
@@ -324,11 +324,11 @@
     {
       "price": "",
       "description_en": "",
-      "dimensions": "100 × 100 cm",
+      "dimensions": "100 × 80 cm",
       "featured": false,
       "status": "sold",
       "medium": "Acrylic on canvas",
-      "title": "Buma and The Hippocampus",
+      "title": "Lost Together",
       "image": "/media/artworks/27-buma-and-the-hippocampus.jpg",
       "year": 2024,
       "description_id": ""
@@ -336,11 +336,11 @@
     {
       "price": "$678",
       "description_en": "",
-      "dimensions": "100 × 80 cm",
+      "dimensions": "100 × 100 cm",
       "featured": false,
       "status": "available",
       "medium": "Acrylic on canvas",
-      "title": "Lost Together",
+      "title": "Buma and the Hippocampus",
       "image": "/media/artworks/28-lost-together.jpg",
       "year": 2024,
       "description_id": ""
