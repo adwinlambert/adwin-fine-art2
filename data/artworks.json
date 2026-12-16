@@ -276,11 +276,11 @@
     {
       "price": "",
       "description_en": "",
-      "dimensions": "25 × 25 cm",
+      "dimensions": "20 × 20 cm",
       "featured": false,
       "status": "sold",
       "medium": "Acrylic on canvas",
-      "title": "Mini Artwork",
+      "title": "Take a Walk",
       "image": "/media/artworks/23-mini-artwork.jpg",
       "year": 2024,
       "description_id": ""
@@ -293,7 +293,7 @@
       "status": "available",
       "medium": "Acrylic on canvas",
       "title": "Stranger Thing",
-      "image": "/media/artworks/24-stranger-thing.jpg",
+      "image": "/media/uploads/stranger-thing-100x100.jpeg",
       "year": 2024,
       "description_id": ""
     },
@@ -368,6 +368,15 @@
       "image": "/media/artworks/30-waiting-for-birth.jpg",
       "year": 2024,
       "description_id": ""
+    },
+    {
+      "medium": "Acrylic on canvas",
+      "status": "sold",
+      "featured": false,
+      "title": "Hug the Love",
+      "year": 2024,
+      "dimensions": "20 x 20 cm",
+      "image": "/media/uploads/hug-the-love20x20.jpeg"
     }
   ]
 }
